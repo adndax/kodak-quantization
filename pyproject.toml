@@ -1,0 +1,35 @@
+[project]
+name = "kodak-quantization"
+version = "0.1.0"
+description = "Comparison of quantization table designs for DCT-based JPEG compression on the Kodak dataset"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "pillow>=13.0.0",
+    "scikit-image>=0.26.0",
+    "pandas>=3.1.2",
+    "matplotlib>=3.11.2",
+    "pyyaml>=6.0.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
